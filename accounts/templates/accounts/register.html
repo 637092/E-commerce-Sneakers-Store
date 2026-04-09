@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Register</h3>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" name="username"
+           class="form-control mb-2"
+           placeholder="Username" required>
+
+    <input type="email" name="email"
+           class="form-control mb-2"
+           placeholder="Email" required>
+
+    <input type="password" name="password"
+           class="form-control mb-2"
+           placeholder="Password" required>
+
+    <textarea name="address"
+              class="form-control mb-2"
+              placeholder="Delivery Address"></textarea>
+
+    <input type="text" name="mobile"
+           class="form-control mb-2"
+           placeholder="Mobile Number">
+
+    <input type="text" name="alternate_mobile"
+           class="form-control mb-2"
+           placeholder="Alternate Mobile Number">
+
+    <input type="file" name="profile_photo"
+           class="form-control mb-3">
+
+    <button class="btn btn-success w-100">
+        Register
+    </button>
+</form>
+
+{% endblock %}

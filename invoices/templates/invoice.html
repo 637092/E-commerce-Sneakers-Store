@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice {{ invoice.invoice_number }}</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f4f6f8;
+            padding: 30px;
+        }
+
+        .invoice-container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 6px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.08);
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .company-details h2 {
+            margin: 0;
+            color: #0d6efd;
+        }
+
+        .company-details p {
+            margin: 2px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .invoice-meta {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .invoice-meta p {
+            margin: 4px 0;
+        }
+
+        hr {
+            margin: 25px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        .billing {
+            margin-bottom: 30px;
+        }
+
+        .billing h4 {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th {
+            background: #0d6efd;
+            color: white;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .total-section {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .total-section h3 {
+            margin: 5px 0;
+            color: #000;
+        }
+
+        .print-btn {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .print-btn button {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .print-btn button:hover {
+            background: #084298;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            .invoice-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="invoice-container">
+
+    <!-- HEADER -->
+    <div class="invoice-header">
+        <div class="company-details">
+            <h2>MyStore</h2>
+            <p>Online Shopping Platform</p>
+            <p>Email: support@mystore.com</p>
+            <p>Phone: +91 98765 43210</p>
+        </div>
+
+        <div class="invoice-meta">
+            <p><strong>Invoice No:</strong> {{ invoice.invoice_number }}</p>
+            <p><strong>Date:</strong> {{ invoice.created_at|date:"d M Y" }}</p>
+            <p><strong>Order ID:</strong> {{ invoice.order_id }}</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- BILLING -->
+    <div class="billing">
+        <h4>Billed To:</h4>
+        <p>
+            {{ invoice.user.username }}<br>
+            {{ invoice.user.email }}
+        </p>
+    </div>
+
+    <!-- ITEMS TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>Brand</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.product.brand }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.product.price }}</td>
+                <td>₹{{ item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- TOTAL -->
+    <div class="total-section">
+        <h3>Grand Total: ₹{{ invoice.amount }}</h3>
+    </div>
+
+    <!-- PRINT -->
+    <div class="print-btn">
+        <button onclick="window.print()">Print / Download Invoice</button>
+    </div>
+
+</div>
+
+</body>
+</html>
